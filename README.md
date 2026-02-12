@@ -1,31 +1,26 @@
-# Excalidraw MCP App Server
+# Infographic MCP App
 
-MCP server that streams hand-drawn Excalidraw diagrams with smooth viewport camera control and interactive fullscreen editing.
+MCP server that renders AntV Infographic diagrams with an interactive text-based DSL.
 
-![Demo](docs/demo.gif)
+**List Diagram:**
+
+![List Diagram](docs/list-zigzag-up-compact-card.png)
+
+**Sequence Diagram:**
+
+![Sequence Diagram](docs/sequence-mountain-underline-text.png)
 
 ## Install
 
-Works with any client that supports [MCP Apps](https://modelcontextprotocol.io/docs/extensions/apps) — Claude, ChatGPT, VS Code, Goose, and others. If something doesn't work, please [open an issue](https://github.com/antonpk1/excalidraw-mcp-app/issues).
-
-### Remote (recommended)
-
-### `https://excalidraw-mcp-app.vercel.app/mcp`
-
-Add as a remote MCP server in your client. For example, in [claude.ai](https://claude.ai): **Settings** → **Connectors** → **Add custom connector** → paste the URL above.
+Works with any client that supports [MCP Apps](https://modelcontextprotocol.io/docs/extensions/apps) — Claude, ChatGPT, VS Code, Goose, and others. If something doesn't work, please [open an issue](https://github.com/vancysavoki/infographic-mcp-app/issues).
 
 ### Local
 
-**Option A: Download Extension**
-
-1. Download `excalidraw-mcp-app.mcpb` from [Releases](https://github.com/antonpk1/excalidraw-mcp-app/releases)
-2. Double-click to install in Claude Desktop
-
-**Option B: Build from Source**
+**Build from Source**
 
 ```bash
-git clone https://github.com/antonpk1/excalidraw-mcp-app.git
-cd excalidraw-mcp-app
+git clone https://github.com/vancysavoki/infographic-mcp-app.git
+cd infographic-mcp-app
 npm install && npm run build
 ```
 
@@ -34,9 +29,9 @@ Add to `~/Library/Application Support/Claude/claude_desktop_config.json`:
 ```json
 {
   "mcpServers": {
-    "excalidraw": {
+    "infographic": {
       "command": "node",
-      "args": ["/path/to/excalidraw-mcp-app/dist/index.js", "--stdio"]
+      "args": ["/path/to/infographic-mcp-app/dist/index.js", "--stdio"]
     }
   }
 }
@@ -47,8 +42,9 @@ Restart Claude Desktop.
 ## Usage
 
 Example prompts:
-- "Draw a cute cat using excalidraw"
-- "Draw an architecture diagram showing a user connecting to an API server which talks to a database"
+- "Draw a cute cat using infographic"
+- "Create a timeline diagram using infographic"
+- "Draw an architecture diagram showing a user connecting to an API server"
 
 ## What are MCP Apps and how can I build one?
 
@@ -81,7 +77,7 @@ You can deploy your own copy to Vercel in a few clicks:
 npm run build && mcpb pack .
 
 # 3. Create GitHub release
-gh release create v0.3.0 excalidraw-mcp-app.mcpb --title "v0.3.0" --notes "What changed"
+gh release create v0.3.0 infographic-mcp-app.mcpb --title "v0.3.0" --notes "What changed"
 
 # 4. Deploy to Vercel
 vercel --prod
@@ -91,7 +87,7 @@ vercel --prod
 
 ## Credits
 
-Built with [Excalidraw](https://github.com/excalidraw/excalidraw) — a virtual whiteboard for sketching hand-drawn like diagrams.
+Built with [AntV Infographic](https://github.com/antvis/infographic) — a hand-drawn style visualization library.
 
 ## License
 

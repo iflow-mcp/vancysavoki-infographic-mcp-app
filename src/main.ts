@@ -1,6 +1,6 @@
 /**
  * Entry point for running the MCP server.
- * Run with: npx @mcp-demos/excalidraw-server
+ * Run with: npx @mcp-demos/infographic-mcp-app-server
  * Or: node dist/index.js [--stdio]
  */
 

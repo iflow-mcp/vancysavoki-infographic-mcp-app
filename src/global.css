@@ -1,35 +1,3 @@
-/* Load Excalidraw component CSS from CDN (avoids inlining ~200KB) */
-@import url("https://esm.sh/@excalidraw/excalidraw@0.18.0/dist/prod/index.css");
-
-/* Load Excalidraw's hand-drawn font from CDN (Excalifont = v0.18 default) */
-@font-face {
-  font-family: "Excalifont";
-  src: url("https://esm.sh/@excalidraw/excalidraw@0.18.0/dist/prod/fonts/Excalifont/Excalifont-Regular-a88b72a24fb54c9f94e3b5fdaa7481c9.woff2") format("woff2");
-  font-display: swap;
-}
-
-/* Preload Excalidraw UI fonts so they're cached before fullscreen mount.
-   Without this, Excalidraw loads them on component init, triggering a font
-   recalculation pass that corrupts text dimensions on first open. */
-@font-face {
-  font-family: "Assistant";
-  src: url("https://esm.sh/@excalidraw/excalidraw@0.18.0/dist/prod/fonts/Assistant/Assistant-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Assistant";
-  src: url("https://esm.sh/@excalidraw/excalidraw@0.18.0/dist/prod/fonts/Assistant/Assistant-Medium.woff2") format("woff2");
-  font-weight: 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Assistant";
-  src: url("https://esm.sh/@excalidraw/excalidraw@0.18.0/dist/prod/fonts/Assistant/Assistant-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-}
-
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -39,7 +7,8 @@ html, body, #root {
   font-size: 1rem;
   margin: 0;
   padding: 0;
-  overflow: hidden;
+  overflow: scroll;
+  height: 400px;
 }
 
 /* Light theme (default) */
@@ -81,7 +50,7 @@ body {
   z-index: 9999;
 }
 
-.main.fullscreen .excalidraw-container {
+.main.fullscreen .infographic-container {
   height: 100%;
 }
 
@@ -140,33 +109,33 @@ body {
   display: none !important;
 }
 
-.excalidraw-container {
+.infographic-container {
   width: 100%;
   position: relative;
   overflow: hidden;
 }
 
 /* SVGLayer is for export only, not rendering — hide to save space */
-.excalidraw-container .excalidraw .SVGLayer {
+.infographic-container .infographic .SVGLayer {
   display: none !important;
 }
 
-/* Hide Excalidraw UI chrome in view mode */
-.excalidraw-container .excalidraw .App-menu,
-.excalidraw-container .excalidraw .App-toolbar,
-.excalidraw-container .excalidraw .layer-ui__wrapper__footer,
-.excalidraw-container .excalidraw .App-menu_top,
-.excalidraw-container .excalidraw .undo-redo-buttons,
-.excalidraw-container .excalidraw .HelpButton,
-.excalidraw-container .excalidraw .UserList,
-.excalidraw-container .excalidraw .main-menu-trigger,
-.excalidraw-container .excalidraw .welcome-screen-center,
-.excalidraw-container .excalidraw .welcome-screen-menu-hintContainer,
-.excalidraw-container .excalidraw .layer-ui__wrapper__footer-right {
+/* Hide InfoGraphic UI chrome in view mode */
+.infographic-container .infographic .App-menu,
+.infographic-container .infographic .App-toolbar,
+.infographic-container .infographic .layer-ui__wrapper__footer,
+.infographic-container .infographic .App-menu_top,
+.infographic-container .infographic .undo-redo-buttons,
+.infographic-container .infographic .HelpButton,
+.infographic-container .infographic .UserList,
+.infographic-container .infographic .main-menu-trigger,
+.infographic-container .infographic .welcome-screen-center,
+.infographic-container .infographic .welcome-screen-menu-hintContainer,
+.infographic-container .infographic .layer-ui__wrapper__footer-right {
   display: none !important;
 }
 
-.excalidraw-container .excalidraw .App-menu_top__left {
+.infographic-container .infographic .App-menu_top__left {
   visibility: hidden !important;
 }
 
@@ -191,7 +160,7 @@ body {
 }
 
 /* Fade-in animation for new SVG elements (opacity only, no transform) */
-.excalidraw-container svg :where(g, rect, circle, ellipse, text, image) {
+.infographic-container svg :where(g, rect, circle, ellipse, text, image) {
   animation: svgFadeIn 0.5s ease-out;
 }
 
@@ -201,7 +170,7 @@ body {
 }
 
 /* Stroke draw-on animation for line elements */
-.excalidraw-container svg :where(path, line, polyline, polygon) {
+.infographic-container svg :where(path, line, polyline, polygon) {
   animation: strokeDraw 0.6s ease-out forwards;
 }
 
@@ -216,7 +185,7 @@ body {
 }
 
 /* Smooth transitions for property changes on existing elements */
-.excalidraw-container svg :where(rect, circle, ellipse, path, line, polyline, polygon, text, g) {
+.infographic-container svg :where(rect, circle, ellipse, path, line, polyline, polygon, text, g) {
   transition: fill 0.4s ease-out, stroke 0.4s ease-out, opacity 0.4s ease-out;
 }
 

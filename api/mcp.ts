@@ -10,7 +10,7 @@ const mcpHandler = createMcpHandler(
     const distDir = path.join(process.cwd(), "dist");
     registerTools(server, distDir, store);
   },
-  { serverInfo: { name: "Excalidraw", version: "1.0.0" } },
+  { serverInfo: { name: "Infographic", version: "1.0.0" } },
   { basePath: "", maxDuration: 60, sessionIdGenerator: undefined },
 );
 

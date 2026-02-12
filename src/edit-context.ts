@@ -11,7 +11,7 @@ let checkpointId: string | null = null;
  * Set the localStorage key for this widget instance (use viewUUID or tool-call-derived ID).
  */
 export function setStorageKey(key: string) {
-  storageKey = `excalidraw:${key}`;
+  storageKey = `infographic:${key}`;
 }
 
 /**
@@ -89,7 +89,7 @@ export function getLatestEditedElements(): any[] | null {
 }
 
 /**
- * Excalidraw onChange handler. Persists to localStorage and sends updated
+ * infographic onChange handler. Persists to localStorage and sends updated
  * elements JSON to model context — only when user actually changed something
  * (debounced). Does NOT call setState to avoid infinite re-render loops.
  */
