@@ -1,5 +1,5 @@
 {
-  "name": "@mcp-demos/infographic-mcp-app-server",
+  "name": "@iflow-mcp/vancysavoki-infographic-mcp-app",
   "version": "0.3.2",
   "type": "module",
   "description": "Streamable AntV Infographic diagram MCP App server",
@@ -7,7 +7,7 @@
   "main": "dist/server.js",
   "types": "dist/server.d.ts",
   "bin": {
-    "mcp-server-infographic": "dist/index.js"
+    "iflow-mcp_vancysavoki-infographic-mcp-app": "dist/index.js"
   },
   "files": [
     "dist"
